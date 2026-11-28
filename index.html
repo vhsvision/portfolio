@@ -104,13 +104,69 @@ footer a { display: inline-block; margin: 0 20px 8px 0; overflow-wrap: anywhere;
   .videos h3 { font-size: 19px; overflow-wrap: anywhere; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Console-era display and classic Windows controls. */
+body {
+  background-color: #0d1424;
+  background-image: radial-gradient(ellipse at 77% 0%, #25386b 0, transparent 46rem);
+}
+header { background: #202941f7; border-bottom: 1px solid #6880aa; box-shadow: 0 2px #090f20; }
+.brand::before {
+  transform: none; width: 16px; height: 16px;
+  background: conic-gradient(#94bded 25%, #b2d88e 0 50%, #cfb78c 0 75%, #9e9acf 0);
+  box-shadow: inset 0 0 0 1px #d7e5f494, 1px 1px #090e1b;
+}
+nav a { padding: 4px 7px; }
+nav a:hover { background: #314772; box-shadow: inset 1px 1px #6581b4, inset -1px -1px #192741; }
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ''; position: absolute; inset: 24% 0 0; z-index: -1;
+  background-image: linear-gradient(#a2b7fc1f 1px,transparent 1px),linear-gradient(90deg,#a2b7fc1f 1px,transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(330px) rotateX(37deg);
+  transform-origin: center bottom;
+  mask-image: radial-gradient(ellipse at 65% 62%,#000 4%,transparent 70%);
+  pointer-events: none;
+}
+h1 { text-shadow: 2px 3px #4e659d70; }
+.accent, .meta small { color: #bfdaae; }
+.cta {
+  color: #eaf5e5; background: linear-gradient(#3e593e,#273b2c); border: 1px solid #8cab83;
+  box-shadow: inset 1px 1px #afcc9b66, inset -1px -1px #15281b, 0 3px #090e18;
+}
+.cta:hover { background: #436144; }
+.player, .videos .feature { padding: 4px; border: 1px solid #7285ab; background: #252d43; }
+.player { box-shadow: inset 1px 1px #a3b3d380, inset -1px -1px #111627, 0 18px 48px #08091272; }
+.player-bar, .videos .feature .player-bar {
+  padding: 7px 9px; background: linear-gradient(90deg,#233e88,#456fb9);
+  box-shadow: inset 0 1px #8ea9df65; color: #fff; font: 600 .84rem/1.4 var(--mono);
+}
+.window-info { display: inline-flex; align-items: center; gap: 9px; }
+.window-icon {
+  display: inline-block; width: 13px; height: 12px; border: 1px solid #dce9ff;
+  background: linear-gradient(#c7d9f8 0 2px, transparent 2px);
+}
+.video-surface { border: 1px solid #09101f; }
+.videos .feature { display: block; }
+.videos .feature video {
+  display: block; width: 100%; height: auto; aspect-ratio: 1280/712;
+  object-fit: contain; border: 1px solid #09101f;
+}
+.videos .feature .meta { background: var(--panel); border-top: 1px solid #536381; }
+.videos .feature .meta p { margin-top: 5px; }
+.content-section > h2 { display: flex; align-items: center; gap: 12px; }
+.content-section > h2::before {
+  content: ''; display: block; width: 9px; height: 9px; flex: 0 0 auto;
+  border: 1px solid #d7e9cf; background: #9cbd8f; box-shadow: 2px 2px #4a644e;
+}
+@media(max-width: 700px) { .hero::before { background-size: 26px 26px; transform: none; } }
 </style>
 <header><div class="header-inner"><a class="brand" href="#top">Савелий Гончаров</a><nav aria-label="Разделы портфолио"><a href="#video">Видео</a><a href="#images">Изображения</a><a href="#skills">Навыки</a><a href="#code">Боты</a><a href="#contact">Контакты</a></nav></div></header>
 <main id="top">
-<section class="hero" aria-labelledby="intro"><div><span class="accent">AI-креатор и контент-креатор</span><h1 id="intro">Савелий<br>Гончаров</h1><p>Делаю ИИ-видео, персонажей и рекламные визуалы. Веду работу от идеи и референсов до монтажа.</p><a class="cta" href="#video">Смотреть работы</a></div><div class="player"><h2 class="player-bar">Шоурил <span>00:10</span></h2><video aria-label="Шоурил Савелия Гончарова" controls playsinline muted loop preload="none" poster="media/portfolio-reel-motion.webp" src="media/portfolio-reel-motion.mp4"></video></div>
+<section class="hero" aria-labelledby="intro"><div><span class="accent">AI-креатор и контент-креатор</span><h1 id="intro">Савелий<br>Гончаров</h1><p>Делаю ИИ-видео, персонажей и рекламные визуалы. Веду работу от идеи и референсов до монтажа.</p><a class="cta" href="#video">Смотреть работы</a></div><div class="player"><h2 class="player-bar"><span class="window-info"><i class="window-icon" aria-hidden="true"></i>Шоурил</span><span>00:10</span></h2><video class="video-surface" aria-label="Шоурил Савелия Гончарова" controls playsinline muted loop preload="none" poster="media/portfolio-reel-motion.webp" src="media/portfolio-reel-motion.mp4"></video></div>
 </section>
 <section class="content-section" id="video"><h2>Видео</h2><div class="videos">
-<article class="feature"><video aria-label="WILSON" controls playsinline preload="none" poster="media/wilson.jpg" src="media/wilson.mp4"></video><div class="meta"><h3>WILSON</h3><small>Короткометражный фильм · 3:47</small><p>Итоговая работа курса по нейросетям. Сценарий, персонажи, генерация и монтаж.</p></div></article>
+<article class="feature" aria-labelledby="wilson-title"><h3 class="player-bar" id="wilson-title"><span class="window-info"><i class="window-icon" aria-hidden="true"></i>WILSON</span><span>03:47</span></h3><video aria-label="WILSON" controls playsinline preload="none" poster="media/wilson.jpg" src="media/wilson.mp4"></video><div class="meta"><small>Короткометражный фильм</small><p>Итоговая работа курса по нейросетям. Сценарий, персонажи, генерация и монтаж.</p></div></article>
 <article><video aria-label="Nerima · HEARTZ" controls playsinline preload="none" poster="media/nerima.jpg" src="media/nerima.mp4"></video><div class="meta"><h3>Nerima · HEARTZ</h3><small>Видео для бренда одежды</small><p>Работа в команде. Сделал карту персонажа и участвовал в создании ролика целиком.</p></div></article>
 <article><video aria-label="Reels-коллаборация" controls playsinline preload="none" poster="media/fight.jpg" src="media/fight.mp4"></video><div class="meta"><h3>Reels-коллаборация</h3><small>70 000 просмотров</small><p>Персонажи, генерация боя и монтаж.</p></div></article>
 <article><video aria-label="Скелеты в магазине гаджетов" controls playsinline preload="none" poster="media/skels.webp" src="media/skels.mp4"></video><div class="meta"><h3>Скелеты в магазине гаджетов</h3><small>Ролик к Хэллоуину для магазина гаджетов</small></div></article>
