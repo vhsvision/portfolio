@@ -1,1 +1,144 @@
-<html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Портфолио</title><p>Портфолио готовится к публикации.</p></html>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151516"><title>Савелий Гончаров · Портфолио</title><style>
+:root {
+  color-scheme: dark;
+  --bg: #101118;
+  --panel: #191c27;
+  --ink: #eef1fa;
+  --muted: #b6bdcf;
+  --line: #373d51;
+  --blue: #adc8fd;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+  font: 17px/1.55 'Inter', 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 68% 2%, #222c43 0, transparent 45rem), var(--bg);
+  color: var(--ink);
+}
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: .17;
+  background: repeating-linear-gradient(0deg, #0000 0 3px, #0003 3px 4px);
+}
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible, video:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+header {
+  position: sticky; top: 0; z-index: 2; background: #131620f2; backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner, main, footer { width: min(1260px, calc(100% - 64px)); margin: auto; }
+.header-inner { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 650; }
+.brand::before {
+  content: ''; width: 13px; height: 13px; flex: 0 0 auto; transform: rotate(45deg);
+  background: #a7c5ff; box-shadow: inset -3px -3px #6379af, 0 0 14px #7198f370;
+}
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+nav a { font: .83rem var(--mono); color: var(--muted); text-decoration: none; }
+nav a:hover, .gallery-link:hover, footer a:hover { color: var(--blue); }
+.hero { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.3fr); gap: clamp(28px,5vw,80px); align-items: center; padding: clamp(54px,8vw,114px) 0 clamp(58px,8vw,106px); }
+h1,h2,h3,p,figure { margin: 0; }
+h1,h2,h3 { font-weight: 680; line-height: 1.04; letter-spacing: -.045em; }
+h1 { font-size: clamp(44px,5.4vw,82px); margin: 15px 0 20px; }
+h2 { font-size: clamp(36px,4.4vw,58px); }
+h3 { font-size: clamp(21px,2.4vw,30px); }
+p { max-width: 61ch; color: var(--muted); }
+.accent, small { color: var(--blue); font: .83rem/1.5 var(--mono); }
+.cta {
+  display: inline-flex; align-items: center; margin-top: 26px; padding: 9px 16px;
+  border: 1px solid #758cc3; background: linear-gradient(#344768,#273651);
+  box-shadow: inset 0 1px #9db2de60, 0 3px #080a10; text-decoration: none; font: .83rem/1.4 var(--mono);
+}
+.cta:hover { background: #3d527b; }
+.player {
+  min-width: 0; border: 1px solid #52607c; background: #10131d; padding: 5px;
+  box-shadow: 0 18px 48px #08091272, inset 0 1px #b9cdf32f;
+}
+.player-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; background: linear-gradient(100deg,#34496a,#26334c);
+  font: .83rem var(--mono); letter-spacing: 0;
+}
+.player-bar span { font-weight: normal; color: #d0ddf4; white-space: nowrap; }
+video { display: block; width: 100%; background: #0b0d14; }
+.player video, .feature video { aspect-ratio: 16/9; }
+.content-section, footer { border-top: 1px solid var(--line); padding-block: clamp(38px,6vw,74px); }
+.content-section > h2, footer h2 { margin-bottom: 26px; }
+.videos, .grid, .duo { display: grid; gap: clamp(14px,2vw,26px); }
+.videos { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.videos article, .grid figure, .duo article { min-width: 0; border: 1px solid var(--line); background: var(--panel); }
+.videos article { display: flex; flex-direction: column; }
+.videos article.video-text { grid-column: span 2; justify-content: center; }
+.videos .feature { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); align-items: center; }
+.videos video { aspect-ratio: 9/16; object-fit: contain; border-bottom: 1px solid var(--line); }
+.videos .feature video { border-bottom: 0; border-right: 1px solid var(--line); }
+.meta, .duo article { padding: clamp(14px,2vw,24px); }
+.meta h3, .duo h3 { margin-bottom: 9px; }
+.meta p, .duo p { margin-top: 8px; }
+.grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.grid figure { display: flex; flex-direction: column; }
+.gallery-link { display: block; text-decoration: none; }
+.grid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #12141c; }
+.grid figcaption { padding: 11px 12px; border-top: 1px solid var(--line); font-size: .86rem; }
+.duo { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.duo small { display: block; margin-top: 12px; }
+footer a { display: inline-block; margin: 0 20px 8px 0; overflow-wrap: anywhere; }
+@media(max-width: 960px) {
+  .videos,.grid,.duo { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero { gap: 24px; }
+}
+@media(max-width: 700px) {
+  html { scroll-padding-top: 1.2rem; }
+  header { position: static; }
+  .header-inner,main,footer { width: calc(100% - 36px); }
+  .header-inner { align-items: flex-start; flex-direction: column; padding-block: 13px; gap: 11px; }
+  nav { gap: 6px 13px; }
+  .hero { grid-template-columns: minmax(0,1fr); padding-block: 42px; }
+  .videos .feature { grid-template-columns: minmax(0,1fr); }
+  .videos .feature video { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media(max-width: 430px) {
+  .duo { grid-template-columns: minmax(0,1fr); }
+  .videos .meta { padding: 12px; }
+  .videos h3 { font-size: 19px; overflow-wrap: anywhere; }
+}
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<header><div class="header-inner"><a class="brand" href="#top">Савелий Гончаров</a><nav aria-label="Разделы портфолио"><a href="#video">Видео</a><a href="#images">Изображения</a><a href="#skills">Навыки</a><a href="#code">Боты</a><a href="#contact">Контакты</a></nav></div></header>
+<main id="top">
+<section class="hero" aria-labelledby="intro"><div><span class="accent">AI-креатор и контент-креатор</span><h1 id="intro">Савелий<br>Гончаров</h1><p>Делаю ИИ-видео, персонажей и рекламные визуалы. Веду работу от идеи и референсов до монтажа.</p><a class="cta" href="#video">Смотреть работы</a></div><div class="player"><h2 class="player-bar">Шоурил <span>00:10</span></h2><video aria-label="Шоурил Савелия Гончарова" controls playsinline muted loop preload="none" poster="media/portfolio-reel-motion.webp" src="media/portfolio-reel-motion.mp4"></video></div>
+</section>
+<section class="content-section" id="video"><h2>Видео</h2><div class="videos">
+<article class="feature"><video aria-label="WILSON" controls playsinline preload="none" poster="media/wilson.jpg" src="media/wilson.mp4"></video><div class="meta"><h3>WILSON</h3><small>Короткометражный фильм · 3:47</small><p>Итоговая работа курса по нейросетям. Сценарий, персонажи, генерация и монтаж.</p></div></article>
+<article><video aria-label="Nerima · HEARTZ" controls playsinline preload="none" poster="media/nerima.jpg" src="media/nerima.mp4"></video><div class="meta"><h3>Nerima · HEARTZ</h3><small>Видео для бренда одежды</small><p>Работа в команде. Сделал карту персонажа и участвовал в создании ролика целиком.</p></div></article>
+<article><video aria-label="Reels-коллаборация" controls playsinline preload="none" poster="media/fight.jpg" src="media/fight.mp4"></video><div class="meta"><h3>Reels-коллаборация</h3><small>70 000 просмотров</small><p>Персонажи, генерация боя и монтаж.</p></div></article>
+<article><video aria-label="Скелеты в магазине гаджетов" controls playsinline preload="none" poster="media/skels.webp" src="media/skels.mp4"></video><div class="meta"><h3>Скелеты в магазине гаджетов</h3><small>Ролик к Хэллоуину для магазина гаджетов</small></div></article>
+<article class="video-text"><div class="meta"><h3>Клип UdieNnx</h3><p>Окружение, сцены и монтаж под трек для артиста лейбла 0to8.</p></div></article>
+<article><video aria-label="LB" controls playsinline preload="none" poster="media/lb.webp" src="media/lb.mp4"></video><div class="meta"><h3>LB</h3><small>3D-анимация · After Effects</small></div></article>
+<article><video aria-label="Church" controls playsinline preload="none" poster="media/church.webp" src="media/church.mp4"></video><div class="meta"><h3>Church</h3><small>Мини-хоррор в 3D · After Effects</small></div></article></div>
+</section>
+<section class="content-section" id="images"><h2>Изображения</h2><div class="grid">
+<figure><a class="gallery-link" href="media/lb.webp"><img loading="lazy" src="media/lb.webp" alt="Обложка 3D-анимации «LB»"></a><figcaption>LB · Обложка</figcaption></figure>
+<figure><a class="gallery-link" href="media/church.webp"><img loading="lazy" src="media/church.webp" alt="Обложка 3D-анимации «Church»"></a><figcaption>Church · Обложка</figcaption></figure>
+<figure><a class="gallery-link" href="media/office.webp"><img loading="lazy" src="media/office.webp" alt="Цыпкен · Скидка офисным работникам"></a><figcaption>Цыпкен · Скидка офисным работникам</figcaption></figure>
+<figure><a class="gallery-link" href="media/cover.webp"><img loading="lazy" src="media/cover.webp" alt="SLVL · Обложка трека"></a><figcaption>SLVL · Обложка трека</figcaption></figure>
+<figure><a class="gallery-link" href="media/map.webp"><img loading="lazy" src="media/map.webp" alt="HEARTZ · Карта персонажа Nerima"></a><figcaption>HEARTZ · Карта персонажа Nerima</figcaption></figure>
+<figure><a class="gallery-link" href="media/knight.webp"><img loading="lazy" src="media/knight.webp" alt="WILSON · Рыцарь"></a><figcaption>WILSON · Рыцарь</figcaption></figure>
+<figure><a class="gallery-link" href="media/films.webp"><img loading="lazy" src="media/films.webp" alt="Цыпкен · Кинопоказ"></a><figcaption>Цыпкен · Кинопоказ</figcaption></figure>
+<figure><a class="gallery-link" href="media/pink.webp"><img loading="lazy" src="media/pink.webp" alt="Персонаж в гоночной куртке"></a><figcaption>Персонаж в гоночной куртке</figcaption></figure>
+<figure><a class="gallery-link" href="media/seven.webp"><img loading="lazy" src="media/seven.webp" alt="Project Seven · Фанарт"></a><figcaption>Project Seven · Фанарт</figcaption></figure>
+<figure><a class="gallery-link" href="media/stickers.webp"><img loading="lazy" src="media/stickers.webp" alt="Стикерпак для Telegram"></a><figcaption>Стикерпак для Telegram</figcaption></figure></div>
+</section>
+<section class="content-section" id="skills"><h2>Что умею</h2><div class="duo">
+<article><h3>ИИ-видео</h3><p>Генерирую сцены и сохраняю внешность персонажей от кадра к кадру. Собираю ролики под музыку.</p><small>Seedance 2.0 · Kling</small></article>
+<article><h3>ИИ-изображения</h3><p>Создаю карты персонажей, рекламные посты и обложки. Увеличиваю разрешение и дорабатываю детали.</p><small>Nano Banana 2 · Midjourney · Magnific</small></article>
+<article><h3>Монтаж и дизайн</h3><p>Монтирую ролики, делаю графику и макеты.</p><small>Photoshop · Figma · After Effects · Premiere · CapCut</small></article>
+<article><h3>3D</h3><p>Создаю сцены и персонажей в стилистике игр PS1.</p><small>Blender</small></article>
+<article><h3>Вайб-кодинг</h3><p>Пишу скрипты для рутины, например для нарезки стикеров.</p><small>Claude Code · Python</small></article></div>
+</section>
+<section class="content-section" id="code"><h2>Боты</h2><p>Создаю Telegram-ботов для работы со сторис и локальных ботов для автоматизации повседневных задач. Подбираю функции под конкретную задачу.</p>
+</section>
+</main>
+<footer id="contact"><h2>Контакты</h2><a href="https://t.me/vhs_future">Telegram · @vhs_future</a><a href="mailto:sherman5041@gmail.com">sherman5041@gmail.com</a>
+</footer></html>
